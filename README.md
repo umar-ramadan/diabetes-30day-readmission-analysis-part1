@@ -1,63 +1,96 @@
 # Hospital Readmission Risk Analysis Among Patients with Diabetes (Part 1)
-**Healthcare Data Analytics Project | Python, Clinical Feature Engineering & Inferential Statistics**
 
-> **Disclaimer:** Uses de-identified UCI inpatient data (`1999–2008`) to demonstrate clinical data analytics and hypothesis testing. Findings show statistical associations, not clinical causation or medical advice.
+**Healthcare Data Analytics Project | Python, Clinical Data Cleaning, Inferential Statistics & Effect-Size Analysis**
 
----
-
-## 1. Business Problem & Objective
-Unplanned 30-day readmissions among diabetic patients inflate healthcare costs, strain inpatient bed capacity, and signal gaps in glycemic control or discharge transitions. Repeated hospitalizations also erode patient satisfaction and trust—damaging a hospital’s public ratings, reputation, and ability to attract new patients.
-
-**Objective:** Identify which demographic, clinical, and hospital-related factors are significantly associated with 30-day readmission across **100,114 eligible encounters** from **70,439 unique patients** across **130 US hospitals** using descriptive statistics, distribution tests, appropriate hypothesis tests, and effect-size analysis to guide targeted discharge and follow-up care.
-
-
-**Tech Stack:** `Python 3` · `pandas` · `NumPy` · `SciPy` · `Matplotlib` · `Jupyter Notebook`
+* **Disclaimer:** Built on the de-identified [UCI Diabetes 130-US Hospitals dataset](https://archive.ics.uci.edu/dataset/296/diabetes+130+us+hospitals+for+years+1999+2008) (1999–2008). Findings describe observational associations within the study cohort—they do not establish causation, predict individual patient outcomes, or serve as clinical advice.
 
 ---
 
-## 2. Repository Files
+## 1. Overview
 
-* `diabetic_data.csv` & `IDS_mapping.csv` — Raw UCI dataset (`101,766 × 50`) and administrative code lookup table.
-* `cleaned_diabetic_data.csv` — Analysis-ready dataset (`100,114 × 48`, 0 missing values) after cohort filtering and ICD-9 grouping.
-* `Diabetes_Readmission_Part1.ipynb` — Full Python workflow for cleaning, assumption checks, and 44 hypothesis tests.
-* `Diabetes_Readmission_Part1_Report.pdf` — 35-page technical report with full statistical tables, charts, and clinical recommendations.
+* **Cohort scale:** **100,114 eligible encounters** across **70,439 unique patients** and **130 US hospitals**.
+* **Readmission rate:** **11,357 encounters (11.34%)** resulted in unplanned readmission within 30 days.
+* **Testing scope:** **44 statistical tests** across demographic, clinical, medication, and hospital-utilisation variables (**26 significant at nominal α = 0.05**, unadjusted for multiple comparisons), paired with effect sizes to gauge practical magnitude.
+* **Stack:** Python 3, pandas, NumPy, SciPy, Matplotlib, Jupyter Notebook.
+
+---
+
+## 2. Repository Structure
+
+* `diabetic_data.csv` — Raw UCI encounter dataset (101,766 rows × 50 columns).
+* `IDS_mapping.csv` — Lookup mappings for admission type, discharge disposition, and admission source IDs.
+* `cleaned_diabetic_data.csv` — Cleaned analytical dataset (100,114 rows × 48 columns) after cohort filtering, code decoding, and ICD-9 grouping.
+* `Diabetes_Readmission_Part1.ipynb` — End-to-end notebook covering cleaning, descriptive statistics, assumption checks, hypothesis tests, and effect sizes.
+* `Diabetes_Readmission_Part1_Report.pdf` — 35-page technical report containing full tables, visuals, interpretations, limitations, and recommendations.
+* `.gitignore` — Version-control exclusions for local artifacts and temporary files.
 
 ---
 
 ## 3. Key Findings
 
-Of **100,114 eligible encounters**, **11,357 (11.34%)** were readmitted within 30 days. While **26 of 44 factors** reached statistical significance ($\alpha = 0.05$), effect-size ranking separated real clinical drivers from sample-size noise:
+### Notable Associations with 30-Day Readmission
 
-| Rank | Factor | Key Finding | Test | Effect Size | Strength |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **1** | **Previous inpatient visits** | Readmission jumped from **8.6%** (0 prior) to **36.9%** (5+ prior); mean **1.22** vs. **0.56** | Welch's $t$ / MWU | $d = 0.54$ ($r = 0.214$) | **Medium** |
-| **2** | **Discharge destination** | **9.3%** (Home) vs. **27.7%** (Rehab Facility) & **20.9%** (Other Inpatient) | Chi-square | $V = 0.114$ | **Modest** |
-| **3** | **Previous emergency visits** | Readmission rose from **10.6%** (0 prior) to **27.2%** (5+ prior) | Welch's $t$ / MWU | $d = 0.19$ ($r = 0.064$) | **Very small** |
-| **4** | **Number of diagnoses** | Readmitted averaged **7.69** vs. **7.37** diagnoses | Welch's $t$ / MWU | $d = 0.17$ ($r = 0.086$) | **Very small** |
-| **5** | **Length of stay** | Readmitted averaged **4.77** vs. **4.34** days | Welch's $t$ / MWU | $d = 0.14$ ($r = 0.093$) | **Very small** |
-| **6** | **Insulin regimen** | **10.2%** (none) vs. **14.1%** (dose decreased) & **13.3%** (dose increased) | Chi-square | $V = 0.044$ | **Weak** |
+*Note: Cohen's d, rank-biserial correlation (r), and Cramér's V measure different scales and test types—do not treat them as interchangeable.*
 
-* **Not Significant:** Gender ($p = 0.409$), weight ($p = 0.896$), pioglitazone, rosiglitazone, and glyburide.
-* **Excluded:** 13 rarely prescribed medications violated Chi-square expected-frequency guidelines and were excluded from inference.
+* **1. Prior inpatient visits:** **36.9%** readmission at 5+ prior visits vs. **8.6%** at 0 prior visits; mean **1.22** (readmitted) vs. **0.56** (non-readmitted; verify group direction in notebook) — Welch's *t* / Mann–Whitney *U*, *d* = 0.54, *r* = 0.214 *(largest numerical difference observed)*.
+* **2. Discharge destination:** **27.7%** readmission for rehabilitation facilities and **20.9%** for other inpatient destinations vs. **9.3%** for home discharges — Chi-square, *V* = 0.114 *(modest categorical association)*.
+* **3. Prior emergency visits:** **27.2%** readmission at 5+ prior visits vs. **10.6%** at 0 prior visits — Welch's *t* / Mann–Whitney *U*, *d* = 0.19, *r* = 0.064 *(very small numerical difference)*.
+* **4. Number of diagnoses:** Mean **7.69** diagnoses in readmitted encounters vs. **7.37** in non-readmitted encounters — Welch's *t* / Mann–Whitney *U*, *d* = 0.17, *r* = 0.086 *(very small numerical difference)*.
+* **5. Length of stay:** Mean **4.77 days** in readmitted encounters vs. **4.34 days** in non-readmitted encounters — Welch's *t* / Mann–Whitney *U*, *d* = 0.14, *r* = 0.093 *(very small numerical difference)*.
+* **6. Insulin regimen:** **14.1%** readmission for decreased dosage and **13.3%** for increased dosage vs. **10.2%** for no insulin — Chi-square, *V* = 0.044 *(weak categorical association)*.
 
----
+### Non-Significant Variables & Sparse Categories
 
-## 4. Methodology Summary
+* **No statistically significant association:** Gender (*p* = 0.409), weight (*p* = 0.896), pioglitazone, rosiglitazone, and glyburide.
+* **Excluded from chi-square inference:** 13 low-frequency medication columns failed expected-frequency assumptions.
 
-* **Cohort & Cleaning:** Removed 1,652 mortality encounters (cannot be readmitted), retained 771 hospice encounters, labeled missing values `"Not recorded"`, decoded IDs, grouped ICD-9 codes into 9 clinical categories, and dropped zero-variance/high-missingness columns (`examide`, `citoglipton`, `medical_specialty`).
-* **Statistical Rigor:** Used Levene's test for variance equality, paired **Welch's $t$-test** (Cohen's $d$) with non-parametric **Mann-Whitney $U$** (rank-biserial $r$) for skewed counts, and **Chi-square** (Cramér's $V$) for categorical features.
+### Missing Clinical Measurements
 
----
-
-## 5. Recommendations, Limitations & Next Steps
-
-* **Clinical Priorities:** Focus transitional care and early follow-up on patients with **prior inpatient/ED utilization**, **post-acute facility discharges**, and **inpatient insulin dose changes**. Improve EHR capture of weight (96.8% missing), glucose (94.8%), and A1C (83.1%).
-* **Key Limitations:** Observational associations only (non-causal); encounter-level data across 70,439 patients (16,483 repeat patients); bivariate testing without multivariable adjustment or multiple-testing correction.
-* **Part 2 Roadmap:** Holm-Bonferroni correction, post-hoc pairwise comparisons, multivariable predictive modeling (Logistic Regression / tree ensembles), and an interactive Power BI dashboard.
+* **Weight:** 96.8% missing.
+* **Glucose serum/test:** 94.8% missing.
+* **HbA1c:** 83.1% missing.
 
 ---
 
-## 6. Quick Start
+## 4. Data Preparation & Methods
+
+* **Cohort & hospice handling:** Removed **1,652** mortality-related discharge encounters from the initial **101,766** rows; retained **771** hospice encounters (keep in mind that hospice care goals and competing mortality risks differ from standard inpatient care).
+* **Feature & missingness handling:** Mapped coded admission/discharge IDs via `IDS_mapping.csv`, grouped ICD-9 diagnoses into nine clinical categories, encoded missing categoricals as `"Not recorded"` (kept distinct from observed clinical values), and dropped `examide`, `citoglipton`, and `medical_specialty` due to zero variance or heavy missingness.
+* **Inferential & effect-size workflow:** Assessed variance homogeneity with Levene's test; applied Welch's *t*-test and Mann–Whitney *U* test for continuous/count variables and chi-square tests for categorical variables, paired with Cohen's *d*, rank-biserial *r*, and Cramér's *V* at nominal α = 0.05.
+
+---
+
+## 5. Limitations
+
+* **Non-causal & historical:** Observational data from 1999–2008 may not reflect current clinical protocols, therapies, or healthcare systems.
+* **Repeated encounters & bivariate scope:** Multiple encounters per patient introduce within-subject correlation, and single-variable tests do not adjust for confounders.
+* **Unadjusted multiplicity & sparsity:** None of the 44 tests apply multiple-testing correction in Part 1, 13 rare medications were excluded from chi-square testing, and heavy missingness in weight, glucose, and HbA1c limits inference.
+* **No individual prediction:** Part 1 measures group-level association rather than validated patient-level risk prediction.
+
+---
+
+## 6. Recommendations & Part 2 Roadmap
+
+### Practical Follow-Up Areas
+
+* Audit discharge workflows and post-acute follow-up for patients with frequent prior inpatient or emergency visits.
+* Examine clinical complexity and care transitions across home, rehabilitation, and other inpatient discharge settings.
+* Investigate inpatient insulin adjustments alongside confounding severity factors rather than treating regimen shifts as standalone causes.
+* Address missingness in weight, glucose, and HbA1c where clinically relevant to improve downstream modeling data.
+
+### Planned Part 2 Extensions
+
+* Apply **Holm–Bonferroni** correction across the 44 hypothesis tests.
+* Run **post-hoc pairwise comparisons** on significant multi-group variables.
+* Fit **multivariable models** to test adjusted associations.
+* Build and evaluate **logistic regression and machine-learning models**.
+* Publish an interactive **Power BI dashboard** summarizing key cohorts and trends.
+
+---
+
+## 7. Quick Start
+
+* Place `diabetic_data.csv` and `IDS_mapping.csv` in the repository root (sourced from the [UCI Diabetes 130-US Hospitals dataset](https://archive.ics.uci.edu/dataset/296/diabetes+130+us+hospitals+for+years+1999+2008) if not already present locally), then run:
 
 ```bash
 git clone [https://github.com/umar-ramadan/diabetes-30day-readmission-analysis-part1.git](https://github.com/umar-ramadan/diabetes-30day-readmission-analysis-part1.git)
