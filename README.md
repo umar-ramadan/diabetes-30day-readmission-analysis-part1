@@ -69,6 +69,10 @@ Unplanned 30-day hospital readmissions are a serious operational, financial, and
   2. Build multivariable **Logistic Regression** and **Generalised Estimating Equations (GEE)** models to account for confounding and repeated patients.
   3. Train predictive classifiers (**Random Forest, Gradient Boosting**) evaluated via **ROC-AUC** and **Precision-Recall**.
   4. Deploy an interactive **Power BI dashboard** for clinical stakeholders.
+---
+
+**Author:** Nrs Umar Ramadan — Healthcare / Clinical Data Analyst | Registered Nurse 
+**Connect:** [LinkedIn](https://www.linkedin.com/in/umar-ramadan-b11a1a445) | [Email](mailto:umarramadan206@gmail.com)
 
 ---
 
@@ -79,8 +83,3 @@ git clone [https://github.com/umar-ramadan/diabetes-30day-readmission-analysis-p
 cd diabetes-30day-readmission-analysis-part1
 pip install pandas numpy scipy matplotlib jupyter
 jupyter notebook Diabetes_Readmission_Part1.ipynb
-
----
-
-**Author:** Nrs Umar Ramadan — Healthcare / Clinical Data Analyst | Registered Nurse 
-**Connect:** [LinkedIn](https://www.linkedin.com/in/umar-ramadan-b11a1a445) | [Email](mailto:umarramadan206@gmail.com)
