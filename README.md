@@ -7,15 +7,15 @@
 - **Statistically Significant Factors:** `23` (`Holm-adjusted`)
 - **Strongest Risk Factor:** `Previous Inpatient Admissions`
 - **Tools:** Python (`pandas`, `NumPy`, `Matplotlib`, `Statsmodels`) in Jupyter Notebook
-- **Data Source:** [UCI Machine Learning Repository — Diabetes 130-US Hospitals (1999–2008)](https://archive.ics.uci.edu/dataset/296/diabetes+130-us-hospitals+for+years+1999-2008)
+- **Data Source:** [UCI Machine Learning Repository — Diabetes 130-US Hospitals (1999–2008)](https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008)
 
-<img width="512" height="190" alt="Previous Inpatient Admissions Chart" src="https://github.com/user-attachments/assets/8f58ceb3-15f1-4c37-ac52-3ce7941f6e99" />
+<img width="700" alt="30-day readmission rate by previous inpatient admissions" src="part1_inpatient_readmission_rate.png" />
 
 ## Business Problem
 When a patient ends up back in the hospital within 30 days of discharge, both sides pay for it. Patients deal with extra medical bills, more time in a hospital bed, and added stress. Hospitals lose bed space, spend more on repeat care, and take a hit to their reputation and patient trust.
 
 ## Project Objective
-This project looks at which patient, clinical, and hospital-history factors are linked to 30-day readmission across 100,114 hospital stays (70,439 patients, excluding 1,652 in-hospital deaths). Because many patients appear more than once, I used Generalized Estimating Equations (GEE) to account for repeat visits. The goal is to spot higher-risk groups so hospitals can improve discharge planning and follow-up care.
+This project looks at which patient, clinical, and hospital-history factors are linked to 30-day readmission across 100,114 hospital stays (70,439 patients, after excluding 1,652 stays that ended in death). Because many patients appear more than once, I used Generalized Estimating Equations (GEE) to account for repeat visits. The goal is to spot higher-risk groups so hospitals can improve discharge planning and follow-up care.
 
 ### Key Findings
 1. **Previous Inpatient Admissions:** The strongest factor. Readmission jumps from **8.6%** among patients with `no previous admissions` (**reference category**) to **36.9%** among those with `5 or more` (**OR 6.25×**). `Modeled continuously`, each extra admission multiplies the odds by **1.34×**.
@@ -28,7 +28,7 @@ This project looks at which patient, clinical, and hospital-history factors are 
 - **Other Associated Factors (17):** `Outpatient visits`, `insulin`, `secondary diagnosis`, `additional diagnosis`, `max glucose serum result`, `lab procedures`, `diabetes medication prescribed`, `primary diagnosis`, `change in diabetes medication`, `number of procedures`, `race`, `admission type`, `A1C result`, `admission source`, `metformin`, `payer`, and `age group` are all statistically associated with 30-Day readmission (Holm-adjusted `p <= 0.021`; full details in the PDF report).
 - **Non-Significant Factors (7):** `Gender`, `repaglinide`, `glipizide`, `pioglitazone`, `glimepiride`, `rosiglitazone`, and `glyburide` are not statistically associated with 30-Day readmission (Holm-adjusted `p >= 0.095`; full details in the PDF report).
 
-<img width="512" height="305" alt="Odds Ranking" src="https://github.com/user-attachments/assets/c709bac9-62cc-4a12-b224-67c9d33992bb" />
+<img width="700" alt="Highest odds ratios for 30-day readmission" src="part1_odds_ratio_ranking.png" />
 
 *Note: Only categories whose 95% CI excludes 1 are ranked; each OR uses its own reference group, and small groups (e.g., psychiatric discharge, n = 139) have wide uncertainty—so cross-factor comparisons are a guide only.*
 
@@ -43,9 +43,9 @@ This project looks at which patient, clinical, and hospital-history factors are 
 <details>
 <summary>Methodology</summary>
 
-- **Data Cleaning:** Replaced missing markers (`?`, `None`) with clear labels, grouped ICD-9 diagnosis codes into 9 categories, decoded hospital IDs using `IDS_mapping.csv`, and removed 1,652 in-hospital deaths, leaving **100,114** hospital stays from **70,439** patients.
+- **Data Cleaning:** Replaced missing markers (`?`, `None`) with clear labels, grouped ICD-9 diagnosis codes into 9 categories, decoded admission and discharge codes using `IDS_mapping.csv`, and removed 1,652 stays that ended in death, leaving **100,114** hospital stays from **70,439** patients.
 - **Exploratory Data Analysis:** Checked distributions, missing values, and outliers (keeping realistic extreme values), and binned the 8 numerical variables into `_category` columns for summary tables and charts.
-- **Statistical Modeling (GEE):** Ran univariable Generalized Estimating Equations (GEE) grouped by `patient_nbr` to handle repeat visits. I kept the raw numerical columns for continuous models and applied the **Holm correction** across all 30 tested factors to limit false positives.
+- **Statistical Modeling (GEE):** Ran univariable Generalized Estimating Equations (GEE) grouped by `patient_nbr` to handle repeat visits. I applied the **Holm correction** across all 30 tested factors to limit false positives. I also modeled the 8 raw numerical columns separately, as a supplementary analysis outside the correction.
 
 </details>
 
