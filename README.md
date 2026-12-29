@@ -6,7 +6,7 @@
 - **Factors Tested:** `30`
 - **Statistically Significant Factors:** `23` (`Holm-adjusted`)
 - **Strongest Risk Factor:** `Previous Inpatient Admissions`
-- **Tools:** Python (`pandas`, `NumPy`, `SciPy`, `Matplotlib`, `Statsmodels`) in Jupyter Notebook
+- **Tools:** Python (`pandas`, `NumPy`, `Matplotlib`, `Statsmodels`) in Jupyter Notebook
 - **Data Source:** [UCI Machine Learning Repository — Diabetes 130-US Hospitals (1999–2008)](https://archive.ics.uci.edu/dataset/296/diabetes+130-us-hospitals+for+years+1999-2008)
 
 <img width="512" height="190" alt="Previous Inpatient Admissions Chart" src="https://github.com/user-attachments/assets/8f58ceb3-15f1-4c37-ac52-3ce7941f6e99" />
