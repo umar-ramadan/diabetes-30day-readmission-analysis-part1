@@ -9,7 +9,7 @@
 - **Tools:** Python (`pandas`, `NumPy`, `Matplotlib`, `Statsmodels`) in Jupyter Notebook
 - **Data Source:** [UCI Machine Learning Repository — Diabetes 130-US Hospitals (1999–2008)](https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008)
 
-<img width="700" alt="30-day readmission rate by previous inpatient admissions" src="part1_inpatient_readmission_rate.png" />
+<img width="1026" height="542" alt="part1_inpatient_readmission_rate" src="https://github.com/user-attachments/assets/99d164f7-be76-4623-8913-256a177d8194" />
 
 ## Business Problem
 When a patient ends up back in the hospital within 30 days of discharge, both sides pay for it. Patients deal with extra medical bills, more time in a hospital bed, and added stress. Hospitals lose bed space, spend more on repeat care, and take a hit to their reputation and patient trust.
@@ -28,7 +28,8 @@ This project looks at which patient, clinical, and hospital-history factors are 
 - **Other Associated Factors (17):** `Outpatient visits`, `insulin`, `secondary diagnosis`, `additional diagnosis`, `max glucose serum result`, `lab procedures`, `diabetes medication prescribed`, `primary diagnosis`, `change in diabetes medication`, `number of procedures`, `race`, `admission type`, `A1C result`, `admission source`, `metformin`, `payer`, and `age group` are all statistically associated with 30-Day readmission (Holm-adjusted `p <= 0.021`; full details in the PDF report).
 - **Non-Significant Factors (7):** `Gender`, `repaglinide`, `glipizide`, `pioglitazone`, `glimepiride`, `rosiglitazone`, and `glyburide` are not statistically associated with 30-Day readmission (Holm-adjusted `p >= 0.095`; full details in the PDF report).
 
-<img width="700" alt="Highest odds ratios for 30-day readmission" src="part1_odds_ratio_ranking.png" />
+<img width="1381" height="819" alt="part1_odds_ratio_ranking" src="https://github.com/user-attachments/assets/d7346e98-2e40-4ddc-853c-aa574530ba79" />
+
 
 *Note: Only categories whose 95% CI excludes 1 are ranked; each OR uses its own reference group, and small groups (e.g., psychiatric discharge, n = 139) have wide uncertainty—so cross-factor comparisons are a guide only.*
 
