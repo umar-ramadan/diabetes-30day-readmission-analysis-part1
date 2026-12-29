@@ -28,7 +28,9 @@ This project looks at which patient, clinical, and hospital-history factors are 
 - **Other Associated Factors (17):** `Outpatient visits`, `insulin`, `secondary diagnosis`, `additional diagnosis`, `max glucose serum result`, `lab procedures`, `diabetes medication prescribed`, `primary diagnosis`, `change in diabetes medication`, `number of procedures`, `race`, `admission type`, `A1C result`, `admission source`, `metformin`, `payer`, and `age group` are all statistically associated with 30-Day readmission (Holm-adjusted `p <= 0.021`; full details in the PDF report).
 - **Non-Significant Factors (7):** `Gender`, `repaglinide`, `glipizide`, `pioglitazone`, `glimepiride`, `rosiglitazone`, and `glyburide` are not statistically associated with 30-Day readmission (Holm-adjusted `p >= 0.095`; full details in the PDF report).
 
-<img width="512" height="305" alt="Odds Ranking" src="https://github.com/user-attachments/assets/760e6e9a-64d2-4324-a5f1-7f3e13de554e" />
+<img width="512" height="305" alt="Odds Ranking" src="https://github.com/user-attachments/assets/c709bac9-62cc-4a12-b224-67c9d33992bb" />
+
+*Note: Only categories whose 95% CI excludes 1 are ranked; each OR uses its own reference group, and small groups (e.g., psychiatric discharge, n = 139) have wide uncertainty—so cross-factor comparisons are a guide only.*
 
 ## Project Files
 1. **Full Project Report (PDF):** 41-page documented analysis with charts & tables — [View File](Diabetes_Readmission_Analysis_Report_part1.pdf)
