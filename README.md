@@ -1,85 +1,81 @@
-# 🏥 Hospital Readmission Risk Analysis Among Patients with Diabetes (Part 1)
+# 🏥 30-Day Hospital Readmission Risk Analysis Among Patients with Diabetes (Part 1)
 
-**Clinical Data Analytics | Python, Inferential Statistics & Effect-Size Analysis**  
-*By Nrs Umar Ramadan — Healthcare / Clinical Data Analyst | Registered Nurse*
+## A Clustered-Data Analysis of 100,114 Inpatient Encounters Across 130 US Hospitals Using GEE in Python
 
-> **Disclaimer:** Analysis of 100,114 de-identified inpatient encounters across 130 US hospitals (UCI Machine Learning Repository, 1999–2008). Demonstrates statistical association and clinical data cleaning; does not establish causality or constitute medical advice.
+- **Overall 30-Day Readmission Rate:** 11.34%
+- **Factors Tested:** 30
+- **Statistically Significant Factors:** 23 (Holm-adjusted)
+- **Strongest Risk Factor:** Previous Inpatient Admissions
+- **Tools:** Python (`pandas`, `NumPy`, `SciPy`, `Matplotlib`, `Statsmodels`) in Jupyter Notebook
+- **Data Source:** [UCI Machine Learning Repository — Diabetes 130-US Hospitals (1999–2008)](https://archive.ics.uci.edu/dataset/296/diabetes+130-us-hospitals+for+years+1999-2008)
 
----
+## Business Problem
+When a patient ends up back in the hospital within 30 days of discharge, both sides pay for it. Patients deal with extra medical bills, more time in a hospital bed, and added stress. Hospitals lose bed space, spend more on repeat care, and take a hit to their reputation and patient trust.
 
-## 📌 Executive Summary & Business Problem
+## Project Objective
+This project looks at which patient, clinical, and hospital-history factors are linked to 30-day readmission across 100,114 hospital stays (70,439 patients, excluding 1,652 in-hospital deaths). Because many patients appear more than once, I used Generalized Estimating Equations (GEE) to account for repeat visits. The goal is to spot higher-risk groups so hospitals can improve discharge planning and follow-up care.
 
-Unplanned 30-day hospital readmissions are a serious operational, financial, and reputational challenge: they strain bed capacity, overload clinical staff, and erode patient satisfaction—damaging the hospital's community reputation, weakening trust, and hurting its ability to attract and retain new patients. Using **Python (pandas, NumPy, SciPy, Matplotlib)**, I evaluated **44 patient, clinical, medication, and utilisation variables** across **100,114 eligible encounters** (**11.34%** 30-day readmission rate) to isolate **true practical drivers** from statistical noise in large-scale clinical data.
+### Key Findings
+1. **Previous Inpatient Admissions:** The strongest factor. Readmission jumps from **8.6%** among patients with `no previous admissions` (**reference category**) to **36.9%** among those with `5 or more` (**OR 6.25×**). `Modeled continuously`, each extra admission multiplies the odds by **1.34×**.
+2. **Discharge Destination:** A major risk factor. Readmission jumps from **9.3%** among patients `discharged home` (**reference category**) to **36.7%** among those sent to `psychiatric units` (**OR 5.65×**) and **27.7%** for `rehabilitation facilities` (**OR 3.74×**). Patients discharged to `hospice/home` have much lower odds (**4.8%**, **OR 0.49×**).
+3. **Previous Emergency Visits:** A strong utilization driver. Readmission jumps from **10.6%** among patients with `no prior ER visits` (**reference category**) to **31.0%** among those with `4 visits` (**OR 3.77×**) and stays high at **27.2%** for `5 or more` (**OR 3.14×**). `Modeled continuously`, each extra ER visit multiplies the odds by **1.16×**.
+4. **Number of Diagnoses:** A clear clinical driver. Readmission jumps from **7.0%** among patients with `1–3 diagnoses` (**reference category**) to **12.7%** among those with `9 or more` (**OR 1.93×**). `Modeled continuously`, each additional diagnosis multiplies the odds by **1.10×**.
+5. **Number of Medications:** A steady complexity marker. Readmission jumps from **7.6%** among patients on `1–5 medications` (**reference category**) to **13.2%** among those on `21–30` (**OR 1.84×**), before leveling off at **12.9%** for `31 or more` (**OR 1.79×**). `Modeled continuously`, each extra medication multiplies the odds by **1.02×**.
+6. **Length of Stay:** A consistent hospital-stay driver. Readmission jumps from **9.3%** among patients staying `1–2 days` (**reference category**) to **13.7%** among those staying `7–8 days` (**OR 1.54×**), before plateauing at **13.4%** for `9 or more days` (**OR 1.50×**). `Modeled continuously`, each extra day multiplies the odds by **1.05×**.
 
-### Key Takeaways for Hospital Operations
-* **Prior Utilisation is the #1 Predictor:** Patients with **5 or more prior inpatient admissions** had a **36.9%** readmission rate vs. **8.6%** for those with none ($d = 0.54$, medium effect).
-* **Post-Acute Transitions Carry High Risk:** Discharges to **rehabilitation facilities (27.7%)** and **other inpatient institutions (20.9%)** showed markedly higher readmission rates than **home discharges (9.3%)** ($V = 0.114$, modest effect).
-* **Statistical Significance ≠ Practical Importance:** While 26 of 44 variables reached $p < 0.05$, 24 had very small or weak effect sizes ($d < 0.20$ or $V < 0.10$), showing why healthcare decisions should rely on effect sizes rather than $p$-values alone.
+- **Other Associated Factors (17):** `Outpatient visits`, `insulin`, `secondary diagnosis`, `additional diagnosis`, `max glucose serum result`, `lab procedures`, `diabetes medication prescribed`, `primary diagnosis`, `change in diabetes medication`, `number of procedures`, `race`, `admission type`, `A1C result`, `admission source`, `metformin`, `payer`, and `age group` are all statistically associated with 30-Day readmission (Holm-adjusted `p <= 0.021`; full details in the PDF report).
+- **Non-Significant Factors (7):** `Gender`, `repaglinide`, `glipizide`, `pioglitazone`, `glimepiride`, `rosiglitazone`, and `glyburide` are not statistically associated with 30-Day readmission (Holm-adjusted `p >= 0.095`; full details in the PDF report).
 
----
+## Project Files
+1. **Full Project Report (PDF):** 41-page documented analysis with charts & tables — [View](Diabetes_Readmission_Analysis_Report_part1.pdf)
+2. **Jupyter Notebook (`.ipynb`):** Reproducible cleaning, EDA, and GEE code — [View](Diabetes_Readmission_Analysis_Code_Part1.ipynb)
+3. **Raw Data (`.csv`):** Original UCI Diabetes 130-US Hospitals dataset — [View](diabetic_data.csv)
+4. **Cleaned Data (`.csv`):** Processed encounter-level dataset used for analysis — [View](cleaned_diabetic_data.csv)
 
-## 📊 Top Associated Factors (Ranked by Practical Effect Size)
+<details>
+<summary>Methodology</summary>
 
-| Rank | Factor | Statistical Test | Readmission Rate / Group Comparison | Effect Size | Practical Strength |
-|---|---|---|---|---|---|
-| **1** | **Previous inpatient admissions** | Welch's t / Mann–Whitney U | **8.6%** (0 prior) → **36.9%** (5+ prior); mean: 1.22 vs. 0.56 ($p < 0.001$) | $d = 0.54$ \| $r = 0.214$ | **Medium** (Strongest overall) |
-| **2** | **Discharge destination** | Chi-square ($\chi^2$) | **9.3%** (Home) vs. **27.7%** (Rehab) & **20.9%** (Other Inpatient) ($p < 0.001$) | $V = 0.114$ | **Modest** (Strongest categorical) |
-| **3** | **Previous emergency visits** | Welch's t / Mann–Whitney U | **10.6%** (0 prior) → **27.2%** (5+ prior); mean: 0.36 vs. 0.18 ($p < 0.001$) | $d = 0.19$ \| $r = 0.064$ | Very small |
-| **4** | **Number of diagnoses** | Welch's t / Mann–Whitney U | Mean: **7.69** vs. **7.37** ($p < 0.001$) | $d = 0.17$ \| $r = 0.086$ | Very small |
-| **5** | **Length of stay** | Welch's t / Mann–Whitney U | Mean: **4.77** vs. **4.34** days ($p < 0.001$) | $d = 0.14$ \| $r = 0.093$ | Very small |
-| **6** | **Insulin regimen** | Chi-square ($\chi^2$) | **10.2%** (Not prescribed) vs. **14.1%** (Decreased) & **13.3%** (Increased) ($p < 0.001$) | $V = 0.044$ | Weak |
+- **Data Cleaning:** Replaced missing markers (`?`, `None`) with clear labels, grouped ICD-9 diagnosis codes into 9 categories, decoded hospital IDs using `IDS_mapping.csv`, and removed 1,652 in-hospital deaths, leaving **100,114** hospital stays from **70,439** patients.
+- **Exploratory Data Analysis:** Checked distributions, missing values, and outliers (keeping realistic extreme values), and binned the 8 numerical variables into `_category` columns for summary tables and charts.
+- **Statistical Modeling (GEE):** Ran univariable Generalized Estimating Equations (GEE) grouped by `patient_nbr` to handle repeat visits. I kept the raw numerical columns for continuous models and applied the **Holm correction** across all 30 tested factors to limit false positives.
 
-* **Non-Significant Factors:** Gender ($p = 0.409$, $V = 0.003$), weight ($p = 0.896$, $V = 0.005$; 96.8% unrecorded), pioglitazone ($p = 0.054$), rosiglitazone ($p = 0.084$), and glyburide ($p = 0.113$).
-* **Data Quality & Statistical Rigour:** Excluded **13 rarely used medications** that failed Chi-square expected-frequency guidelines and flagged **number of procedures** where Welch's t-test ($p < 0.001$, $d = -0.033$) and Mann–Whitney U ($p = 0.170$, $r = -0.007$) disagreed due to skewness.
+</details>
 
----
+<details>
+<summary>Recommendations</summary>
 
-## 💡 Recommendations (For Quality Improvement & Further Study)
+1. **Previous Inpatient Admissions:** Record admissions in the past year. Start discharge planning early, consider a case manager, and book follow-up before discharge.
+2. **Discharge Destination:** Use a written hand-over to each receiving service and review returns from rehabilitation, psychiatric, and other inpatient settings.
+3. **Previous Emergency Visits:** Flag repeat emergency users, find out why they return, and link them to outpatient care.
+4. **Number of Diagnoses:** Coordinate care across conditions with one discharge plan.
+5. **Number of Medications:** Reconcile medicines, check for duplicates, and use teach-back with the patient.
+6. **Length of Stay:** Check readiness for discharge and support needs after longer stays.
 
-* **Prioritise High-Utilisation Patients:** Give extra post-discharge follow-up to patients with prior inpatient admissions (readmission rises from **8.6%** to **36.9%**) or frequent emergency visits (**10.6%** to **27.2%**).
-* **Improve Post-Acute Discharge Hand-Offs:** Plan transitions carefully for patients discharged to rehabilitation facilities (**27.7%**) and other inpatient institutions (**20.9%**) compared with home discharges (**9.3%**).
-* **Review Follow-Up After Insulin Dose Changes:** Monitor patients whose insulin dose was decreased (**14.1%**) or increased (**13.3%**) vs. those not prescribed insulin (**10.2%**).
-* **Target Higher-Risk Age Groups:** Pay close attention to young adults aged **20–30 (14.3%)** and older adults aged **80–90 (12.4%)**.
-* **Avoid Stratifying by Non-Significant Factors & Fix Data Gaps:** Do not allocate extra support based on **gender** ($p = 0.409$) or **weight** ($p = 0.896$); instead, improve routine recording of **weight (96.8% unrecorded)**, **serum glucose (94.8%)**, and **HbA1c (83.1%)**.
+For the full list of recommendations covering all 23 significant factors (plus priority levels: Act, Consider, Monitor), see the PDF report (`Diabetes_Readmission_Analysis_Report_part1.pdf`, pages 38–39).
 
----
+</details>
 
-## 🛠️ Methodology & Clinical Data Engineering
+<details>
+<summary>Limitations</summary>
 
-* **Cohort Filtering:** Decoded `discharge_disposition_id` via `IDS_mapping.csv` and removed **1,652 encounters ending in death** (codes 11, 19, 20, 21) while retaining 771 hospice encounters, yielding **100,114 encounters** across **70,439 unique patients**.
-* **Clinical Feature Engineering:** Consolidated hundreds of raw ICD-9 codes across `diag_1`, `diag_2`, and `diag_3` into **9 broad clinical categories** (Circulatory, Respiratory, Diabetes, etc.) plus `"Not recorded"`, and engineered the binary outcome `readmitted_30` (`<30` days vs. others).
-* **Missing Data & Outliers:** Removed 3 low-value columns (`examide`, `citoglipton`, and `medical_specialty` at 49.1% unrecorded), labelled `"?"` and blank lab values (HbA1c 83.1%, glucose 94.8% unrecorded) as `"Not recorded"`, and retained IQR outliers representing genuine clinical observations.
-* **Assumption-Driven Testing:** Checked variance equality via median-centred Levene’s test (unequal spread in 7/8 numerical variables) and skewness (6/8 strongly skewed), pairing **Welch’s t-test + Cohen’s $d$** with **Mann–Whitney U + rank-biserial $r$**, and **Chi-square + Cramér’s $V$** for categoricals.
+- **Association only:** The results do not prove that any factor causes readmission.
+- **One factor at a time:** Each factor was tested separately rather than in a single multivariable model, so sicker patients may overlap across multiple factors (like more admissions, meds, and diagnoses).
+- **Old, US data:** The dataset covers 1999–2008 across 130 US hospitals, so it may not reflect current treatments or non-US health systems, including Nigeria.
+- **Missing data:** Key fields like `A1Cresult` and `max_glu_serum` are mostly unrecorded, and `weight` and `medical_specialty` had to be dropped completely.
 
----
+</details>
 
-## 📂 Repository Deliverables
+<details>
+<summary>Next Steps</summary>
 
-* 📄 **[Full Technical Report (35-Page PDF)](Diabetes_Readmission_Part1_Report.pdf)** — Complete statistical tables, visualisations, methodology, and clinical interpretations.
-* 📓 **[Jupyter Analysis Notebook](Diabetes_Readmission_Part1.ipynb)** — Reproducible Python workflow covering data auditing, cleaning, assumption checks, hypothesis testing, and effect sizes.
-* 🗂️ **Datasets:** [`cleaned_diabetic_data.csv`](cleaned_diabetic_data.csv) (100,114 × 48) | [`diabetic_data.csv`](diabetic_data.csv) (raw 101,766 × 50) | [`IDS_mapping.csv`](IDS_mapping.csv) (code definitions).
+- **Multivariable GEE:** Fit a single multivariable GEE model to see which factors stay linked to readmission after accounting for the others.
+- **Readmission prediction:** Build a model (such as logistic regression) for predicting readmission.
+- **Exchangeable correlation check:** Re-run the models with an exchangeable correlation structure once the unstable ones are fixed, then compare.
+- **Power BI dashboard:** Put readmission rates, high-risk groups, and recommendations on one screen for managers.
 
----
+</details>
 
-## 🚀 Limitations & Future Roadmap
-
-* **Key Limitations:** Observational US hospital data (1999–2008, stays of 1–14 days with labs/meds); bivariate tests do not adjust for confounding; 16,483 patients have repeat encounters (violating strict independence); unadjusted $\alpha = 0.05$ across 44 tests.
-* **Next Steps (Part 2, 3 & 4):**
-  1. Apply **Holm–Bonferroni correction** and **post-hoc pairwise comparisons** across multi-category variables.
-  2. Build multivariable **Logistic Regression** and **Generalised Estimating Equations (GEE)** models to account for confounding and repeated patients.
-  3. Train predictive classifiers (**Random Forest, Gradient Boosting**) evaluated via **ROC-AUC** and **Precision-Recall**.
-  4. Deploy an interactive **Power BI dashboard** for clinical stakeholders.
----
-
-**Author:** Nrs Umar Ramadan — Healthcare / Clinical Data Analyst | Registered Nurse 
-**Connect:** [LinkedIn](https://www.linkedin.com/in/umar-ramadan-b11a1a445) | [Email](mailto:umarramadan206@gmail.com)
-
----
-
-## ⚡ Quick Start
-
-```bash
-git clone [https://github.com/umar-ramadan/diabetes-30day-readmission-analysis-part1.git](https://github.com/umar-ramadan/diabetes-30day-readmission-analysis-part1.git)
-cd diabetes-30day-readmission-analysis-part1
-pip install pandas numpy scipy matplotlib jupyter
-jupyter notebook Diabetes_Readmission_Part1.ipynb
+## Contact
+**Umar Ramadan** — Healthcare Data Analyst  
+- **Email:** [umarramadan206@gmail.com](mailto:umarramadan206@gmail.com)  
+- **LinkedIn:** [Umar Ramadan](https://www.linkedin.com/in/umar-ramadan-b11a1a445)
