@@ -28,15 +28,15 @@ This project looks at which patient, clinical, and hospital-history factors are 
 - **Other Associated Factors (17):** `Outpatient visits`, `insulin`, `secondary diagnosis`, `additional diagnosis`, `max glucose serum result`, `lab procedures`, `diabetes medication prescribed`, `primary diagnosis`, `change in diabetes medication`, `number of procedures`, `race`, `admission type`, `A1C result`, `admission source`, `metformin`, `payer`, and `age group` are all statistically associated with 30-Day readmission (Holm-adjusted `p <= 0.021`; full details in the PDF report).
 - **Non-Significant Factors (7):** `Gender`, `repaglinide`, `glipizide`, `pioglitazone`, `glimepiride`, `rosiglitazone`, and `glyburide` are not statistically associated with 30-Day readmission (Holm-adjusted `p >= 0.095`; full details in the PDF report).
 
-<img width="512" height="348" alt="Ranking Odd Ratios" src="https://github.com/user-attachments/assets/061f1ca2-6693-44b9-baf9-40403ce8d733" />
-
+<img width="512" height="305" alt="Odds Ranking" src="https://github.com/user-attachments/assets/760e6e9a-64d2-4324-a5f1-7f3e13de554e" />
 
 ## Project Files
 1. **Full Project Report (PDF):** 41-page documented analysis with charts & tables — [View File](Diabetes_Readmission_Analysis_Report_part1.pdf)
-2. **Jupyter Notebook (`.ipynb`):** Reproducible cleaning, EDA, and GEE code — [View File](Diabetes_Readmission_Analysis_Code_Part1.ipynb)
-3. **Raw Data (`.csv`):** Original UCI Diabetes 130-US Hospitals dataset — [View File](diabetic_data.csv)
-4. **Cleaned Data (`.csv`):** Processed encounter-level dataset used for analysis — [View File](cleaned_diabetic_data.csv)
-5. **IDs Mapping (`.csv`):** File containing descriptions of the encoded columns (`admission_type`, `discharge_disposition`, `admission_source`) — [View File](IDS_mapping.csv)
+2. **Jupyter Notebook (`.ipynb`):** Reproducible cleaning, EDA, and GEE code — [View File](https://github.com/umar-ramadan/diabetes-30day-readmission-analysis-part1/blob/main/Diabetes_Readmission_Analysis_Code_Part1.ipynb)
+3. **Raw Data (`.csv`):** Original UCI Diabetes 130-US Hospitals dataset — [View File](https://github.com/umar-ramadan/diabetes-30day-readmission-analysis-part1/blob/main/diabetic_data.csv)
+4. **Cleaned Data (`.csv`):** Processed encounter-level dataset used for analysis — [View File](https://github.com/umar-ramadan/diabetes-30day-readmission-analysis-part1/blob/main/cleaned_diabetic_data.csv)
+5. **IDs Mapping (`.csv`):** File containing descriptions of the encoded columns (`admission_type`, `discharge_disposition`, `admission_source`) — [View File](https://github.com/umar-ramadan/diabetes-30day-readmission-analysis-part1/blob/main/IDS_mapping.csv)
+
 
 <details>
 <summary>Methodology</summary>
